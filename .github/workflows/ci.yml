@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile source and tests
+        run: python -B -m compileall -q vram_orch.py tests
+
+      - name: Run offline mock unit and privacy tests (0 GPU required)
+        run: python -B -m unittest discover -s tests -v
+
+      - name: CLI smoke check
+        run: |
+          python -B vram_orch.py --version
+          python -B vram_orch.py --help

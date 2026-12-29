@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "gpu_budget_default_mib": 10240,
+  "reserve_mib": 768,
+  "tight_headroom_mib": 1024,
+  "models": {
+    "sdxl_base": {
+      "display_name": "SDXL Base 1.0",
+      "vram_mib": 6200,
+      "category": "ComfyUI",
+      "priority": 75,
+      "port": 8188,
+      "startup_sec": 15,
+      "description": "General text-to-image diffusion baseline (example local port 8188)"
+    },
+    "flux_fp8": {
+      "display_name": "FLUX FP8",
+      "vram_mib": 8400,
+      "category": "ComfyUI",
+      "priority": 90,
+      "port": 8188,
+      "startup_sec": 28,
+      "description": "High-VRAM FP8 image generation pipeline (exclusive-tier)"
+    },
+    "birefnet": {
+      "display_name": "BiRefNet Matting",
+      "vram_mib": 4500,
+      "category": "ComfyUI",
+      "priority": 70,
+      "port": 8188,
+      "startup_sec": 12,
+      "description": "High-resolution foreground segmentation and matting"
+    },
+    "whisper_large": {
+      "display_name": "Whisper Large-v3",
+      "vram_mib": 5100,
+      "category": "ASR",
+      "priority": 60,
+      "port": null,
+      "startup_sec": 11,
+      "description": "Multilingual automatic speech recognition model"
+    },
+    "qwen_asr_1.7b": {
+      "display_name": "Qwen ASR 1.7B",
+      "vram_mib": 4800,
+      "category": "ASR",
+      "priority": 60,
+      "port": 8001,
+      "startup_sec": 10,
+      "description": "Local speech-to-text engine (on-demand example port)"
+    },
+    "qwen_vl_2b": {
+      "display_name": "Qwen VL 2B",
+      "vram_mib": 3900,
+      "category": "VLM",
+      "priority": 65,
+      "port": 8002,
+      "startup_sec": 9,
+      "description": "Lightweight local vision-language model (on-demand example port)"
+    },
+    "sensevoice_small": {
+      "display_name": "SenseVoice Small",
+      "vram_mib": 650,
+      "category": "ASR",
+      "priority": 85,
+      "port": 8003,
+      "startup_sec": 3,
+      "description": "Low-footprint always-on speech recognition service"
+    },
+    "llama3_8b_q4": {
+      "display_name": "Llama 3 8B Q4",
+      "vram_mib": 5600,
+      "category": "VLM",
+      "priority": 55,
+      "port": 11434,
+      "startup_sec": 10,
+      "description": "Quantized 8B local LLM serving example"
+    }
+  }
+}
